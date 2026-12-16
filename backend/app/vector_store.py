@@ -1,4 +1,3 @@
-import threading
 from typing import Any
 
 from app.config import settings
@@ -9,8 +8,6 @@ VECTOR_DIMENSION = 768
 
 _chroma_collection = None
 _chroma_lock = threading.Lock()
-_supabase_pool = None
-_supabase_lock = threading.Lock()
 
 
 def _get_chroma_collection():
@@ -44,42 +41,9 @@ def _get_chroma_collection():
 
 
 def _get_supabase_pool():
-    """Create a reusable PostgreSQL connection pool."""
-    global _supabase_pool
-
-    if _supabase_pool is not None:
-        return _supabase_pool
-    if not settings.database_url:
-        raise RuntimeError(
-            "Supabase database URL is missing. Configure DATABASE_URL."
-        )
-
-    with _supabase_lock:
-        if _supabase_pool is not None:
-            return _supabase_pool
-
-        try:
-            from psycopg.conninfo import make_conninfo
-            from psycopg_pool import ConnectionPool
-
-            connection_string = make_conninfo(
-                settings.database_url,
-                sslmode="require",
-            )
-            pool = ConnectionPool(
-                conninfo=connection_string,
-                min_size=1,
-                max_size=4,
-                timeout=15,
-                open=False,
-            )
-            pool.open(wait=True)
-            _supabase_pool = pool
-            return _supabase_pool
-        except Exception as error:
-            raise RuntimeError(
-                "Unable to connect to the Supabase PostgreSQL database."
-            ) from error
+    """Use the shared PostgreSQL pool for vector and session data."""
+    from app.database import get_database_pool
+    return get_database_pool()
 
 
 def _validate_repository_id(repository_id: str) -> None:
