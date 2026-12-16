@@ -1,11 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // RepoSage uses client-side API calls and can be hosted as static files.
+  // The frontend is client-driven and can be served from a static CDN.
   output: "export",
+  trailingSlash: true,
 
-  // cacheComponents and partialPrefetching are incompatible with static export
-  // in Next.js 16, so they are intentionally disabled for this deployment.
+  // Next.js 16 cache components and partial prefetching are not supported
+  // by static export, so they are intentionally omitted.
   turbopack: {
     rules: {
       "*.css": {
