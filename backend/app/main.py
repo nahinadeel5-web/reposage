@@ -8,6 +8,7 @@ from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
+from app.database import close_database_pool
 from app.github import parse_github_url, get_repository_metadata
 from app.schemas import (
     RepositoryRequest,
@@ -32,6 +33,7 @@ async def lifespan(app: FastAPI):
         yield
     finally:
         repository_cleanup_worker.stop()
+        close_database_pool()
 
 
 app = FastAPI(
