@@ -87,7 +87,7 @@ export default function Home() {
       setMessage("Import successful! Opening your workspace...");
 
       router.push(
-        `/workspace?repositoryId=${encodeURIComponent(result.repository_id)}`
+        `/workspace/?repositoryId=${encodeURIComponent(result.repository_id)}`
       );
     } catch (error) {
       setMessage(
@@ -121,7 +121,7 @@ export default function Home() {
           <a href="#about">About</a>
         </div>
 
-        <a href="/workspace" className="nav-cta">
+        <a href="/workspace/" className="nav-cta">
           Open workspace <span>↗</span>
         </a>
       </nav>
