@@ -107,6 +107,7 @@ def import_repository(url: str) -> dict:
         _update_or_raise(
             repository_id,
             local_path=str(local_path),
+            commit_sha=clone_result["commit_sha"],
             metadata=metadata,
             status="analyzing",
         )
