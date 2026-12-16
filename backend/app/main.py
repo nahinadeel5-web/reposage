@@ -1,5 +1,4 @@
 
-import os
 import shutil
 import tempfile
 from contextlib import asynccontextmanager
@@ -8,6 +7,7 @@ from pathlib import Path, PurePosixPath
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.config import settings
 from app.github import parse_github_url, get_repository_metadata
 from app.schemas import (
     RepositoryRequest,
@@ -42,14 +42,7 @@ app = FastAPI(
 )
 
 
-allowed_origins = [
-    origin.strip().rstrip("/")
-    for origin in os.getenv(
-        "REPOSAGE_FRONTEND_ORIGINS",
-        "http://localhost:3000,http://127.0.0.1:3000",
-    ).split(",")
-    if origin.strip()
-]
+allowed_origins = list(settings.frontend_origins)
 
 app.add_middleware(
     CORSMiddleware,
