@@ -1,0 +1,8 @@
+# Minimal cloud runtime dependencies.
+# ChromaDB is intentionally excluded: production uses Supabase pgvector.
+fastapi==0.168.1
+uvicorn[standard]==0.57.0
+httpx==0.29.0
+python-dotenv==1.2.4
+pydantic==2.14.4
+psycopg[binary,pool]>=3.2,<4
