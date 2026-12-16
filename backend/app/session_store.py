@@ -91,7 +91,7 @@ class RepositorySessionStore:
                 from psycopg.rows import dict_row
                 with self._pool().connection() as connection:
                     with connection.transaction():
-                        with connection.cursor() as cursor:
+                        with connection.cursor(row_factory=dict_row) as cursor:
                             cursor.execute(
                                 "SELECT pg_advisory_xact_lock(hashtext('reposage_session_limits'))"
                             )
