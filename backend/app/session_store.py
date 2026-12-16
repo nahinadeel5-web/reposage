@@ -15,7 +15,7 @@ VALID_STATUSES = {
 }
 IMPORT_STATUSES = {"pending", "cloning", "analyzing", "indexing"}
 ALLOWED_UPDATE_FIELDS = {
-    "local_path", "metadata", "analysis", "embedding_count", "status", "error",
+    "local_path", "commit_sha", "metadata", "analysis", "embedding_count", "status", "error",
 }
 
 
@@ -57,6 +57,7 @@ class RepositorySessionStore:
             "owner": row["owner"],
             "repository": row["repository"],
             "local_path": row["local_path"],
+            "commit_sha": row["commit_sha"],
             "metadata": row["metadata"],
             "analysis": row["analysis"],
             "embedding_count": row["embedding_count"],
@@ -76,6 +77,7 @@ class RepositorySessionStore:
             "owner": owner,
             "repository": repository,
             "local_path": None,
+            "commit_sha": None,
             "metadata": None,
             "analysis": None,
             "embedding_count": 0,
@@ -113,9 +115,9 @@ class RepositorySessionStore:
                                 """
                                 INSERT INTO public.repository_sessions (
                                     repository_id, repository_url, owner, repository,
-                                    local_path, metadata, analysis, embedding_count,
+                                    local_path, commit_sha, metadata, analysis, embedding_count,
                                     status, error, created_at, updated_at, expires_at
-                                ) VALUES (%s, %s, %s, %s, NULL, NULL, NULL, 0,
+                                ) VALUES (%s, %s, %s, %s, NULL, NULL, NULL, NULL, 0,
                                           'pending', NULL, %s, %s, %s)
                                 """,
                                 (session_id, repository_url, owner, repository,
