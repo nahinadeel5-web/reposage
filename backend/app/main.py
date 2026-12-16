@@ -17,6 +17,7 @@ from app.schemas import (
     RepositorySearchRequest,
 )
 from app.repository_service import import_repository
+from app.repository import clone_public_repository
 from app.session_store import repository_sessions
 from app.source_reader import read_source_file
 from app.semantic_search import semantic_code_search
@@ -241,12 +242,37 @@ def repository_file_content(
         )
 
     local_path = session.get("local_path")
+    local_directory_available = bool(
+        local_path and Path(local_path).is_dir()
+    )
 
-    if not local_path:
-        raise HTTPException(
-            status_code=404,
-            detail="Repository files are no longer available.",
+    if not local_directory_available:
+        commit_sha = session.get("commit_sha")
+
+        if not commit_sha:
+            raise HTTPException(
+                status_code=410,
+                detail="This session predates revision recovery. Please import the repository again.",
+            )
+
+        clone_result = clone_public_repository(
+            session["owner"],
+            session["repository"],
+            commit_sha=commit_sha,
         )
+        local_path = clone_result["local_path"]
+
+        updated_session = repository_sessions.update_session(
+            repository_id,
+            local_path=local_path,
+        )
+
+        if updated_session is None:
+            remove_repository_workspace(local_path)
+            raise HTTPException(
+                status_code=410,
+                detail="This repository session has expired. Please import it again.",
+            )
 
     file_path = resolve_repository_file(
         local_path,
