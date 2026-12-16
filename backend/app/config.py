@@ -42,6 +42,7 @@ class Settings:
     chat_provider: str = os.getenv("CHAT_PROVIDER", "ollama").lower()
     embedding_provider: str = os.getenv("EMBEDDING_PROVIDER", "ollama").lower()
     vector_store_provider: str = os.getenv("VECTOR_STORE_PROVIDER", "chroma").lower()
+    session_store_provider: str = os.getenv("SESSION_STORE_PROVIDER", "memory").lower()
 
     ollama_base_url: str = os.getenv(
         "OLLAMA_BASE_URL", "http://127.0.0.1:11434"
