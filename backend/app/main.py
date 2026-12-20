@@ -1,4 +1,5 @@
 
+import os
 import shutil
 import tempfile
 from contextlib import asynccontextmanager
@@ -28,12 +29,19 @@ from app.cleanup_service import repository_cleanup_worker
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    repository_cleanup_worker.start()
+    # Vercel runs this app as a serverless function. A permanent background
+    # thread is not reliable in that environment, so periodic cleanup is
+    # only started on a persistent server.
+    is_vercel = os.getenv("VERCEL") == "1"
+
+    if not is_vercel:
+        repository_cleanup_worker.start()
 
     try:
         yield
     finally:
-        repository_cleanup_worker.stop()
+        if not is_vercel:
+            repository_cleanup_worker.stop()
         close_database_pool()
 
 
