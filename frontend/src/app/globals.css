@@ -4003,3 +4003,95 @@ button.architecture-node:focus-visible {
     flex-direction: column;
   }
 }
+
+
+/* Chat readability and workspace assistant sizing */
+.workspace-layout {
+  grid-template-columns: 220px minmax(0, 1fr) minmax(390px, 440px);
+}
+
+.assistant-panel {
+  padding: 26px 22px 18px;
+}
+
+.assistant-header h2 {
+  font-size: 18px;
+}
+
+.assistant-overline,
+.assistant-context,
+.assistant-welcome p,
+.assistant-disclaimer {
+  font-size: 12px;
+}
+
+.assistant-context {
+  padding: 13px 12px;
+}
+
+.chat-messages {
+  padding: 20px 18px;
+  gap: 25px;
+}
+
+.message-author strong {
+  font-size: 14px;
+}
+
+.user-avatar,
+.message-ai-avatar {
+  width: 28px;
+  height: 28px;
+  font-size: 12px;
+}
+
+.message-content {
+  padding-left: 37px;
+  color: #c5d0df;
+}
+
+.message-content p {
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.message-content code {
+  font-size: 12px;
+}
+
+.chat-input-area {
+  margin: 14px 18px;
+  padding: 14px;
+}
+
+.chat-input-area textarea {
+  font-size: 15px;
+  line-height: 1.7;
+  min-height: 76px;
+}
+
+.chat-input-footer span {
+  font-size: 11px;
+}
+
+.chat-input-footer button {
+  width: 38px;
+  height: 38px;
+}
+
+.assistant-disclaimer {
+  margin: 0 18px 16px;
+  line-height: 1.7;
+}
+
+@media (max-width: 1250px) {
+  .workspace-layout {
+    grid-template-columns: 205px minmax(0, 1fr) minmax(360px, 400px) !important;
+  }
+}
+
+@media (max-width: 950px) {
+  .workspace-layout {
+    grid-template-columns: 190px minmax(0, 1fr) !important;
+  }
+}
