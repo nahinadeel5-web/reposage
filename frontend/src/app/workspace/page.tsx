@@ -2,7 +2,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import type { FormEvent } from "react";
+import type { FormEvent, ReactNode } from "react";
 import {
   reposageApi,
   type RepositoryDashboard,
@@ -55,6 +55,50 @@ function getErrorMessage(error: unknown): string {
   return error instanceof Error
     ? error.message
     : "Something went wrong. Please try again.";
+}
+
+
+function renderInlineMarkdown(text: string): ReactNode[] {
+  return text.split(/(\*\*[^*]+\*\*|`[^`]+`|\*[^*]+\*)/g).map((part, index) => {
+    if (part.startsWith("**") && part.endsWith("**")) return <strong key={index}>{part.slice(2,-2)}</strong>;
+    if (part.startsWith("`") && part.endsWith("`")) return <code key={index}>{part.slice(1,-1)}</code>;
+    if (part.startsWith("*") && part.endsWith("*")) return <em key={index}>{part.slice(1,-1)}</em>;
+    return part;
+  });
+}
+
+function AssistantMessage({ content }: { content: string }) {
+  const lines = content.split("\n");
+  const blocks: ReactNode[] = [];
+  let i = 0;
+  while (i < lines.length) {
+    const line = lines[i].trim();
+    if (!line) { i++; continue; }
+    if (line.startsWith("```")) {
+      const code: string[] = []; i++;
+      while (i < lines.length && !lines[i].trim().startsWith("```")) code.push(lines[i++]);
+      blocks.push(<pre className="assistant-code-block" key={blocks.length}><code>{code.join("\n")}</code></pre>);
+      i++; continue;
+    }
+    const heading = line.match(/^(#{1,3})\s+(.+)$/);
+    if (heading) {
+      const Tag = heading[1].length === 1 ? "h3" : heading[1].length === 2 ? "h4" : "h5";
+      blocks.push(<Tag className="assistant-response-heading" key={blocks.length}>{renderInlineMarkdown(heading[2])}</Tag>);
+      i++; continue;
+    }
+    if (/^[-*•]\s+/.test(line) || /^\d+[.)]\s+/.test(line)) {
+      const ordered = /^\d/.test(line); const items: string[] = [];
+      const pattern = ordered ? /^\s*\d+[.)]\s+/ : /^\s*[-*•]\s+/;
+      while (i < lines.length && pattern.test(lines[i])) items.push(lines[i++].replace(pattern, ""));
+      const List = ordered ? "ol" : "ul";
+      blocks.push(<List className="assistant-response-list" key={blocks.length}>{items.map((item,n)=><li key={n}>{renderInlineMarkdown(item)}</li>)}</List>);
+      continue;
+    }
+    const paragraph: string[] = [];
+    while (i < lines.length && lines[i].trim() && !/^(#{1,3})\s+/.test(lines[i].trim()) && !/^\s*[-*•]\s+/.test(lines[i]) && !/^\s*\d+[.)]\s+/.test(lines[i]) && !lines[i].trim().startsWith("```")) paragraph.push(lines[i++].trim());
+    blocks.push(<p key={blocks.length}>{renderInlineMarkdown(paragraph.join(" "))}</p>);
+  }
+  return <div className="assistant-formatted-message">{blocks}</div>;
 }
 
 function getLanguageFromPath(path: string): string {
@@ -332,6 +376,7 @@ function FileTree({
 export default function WorkspacePage() {
   const [activeSection, setActiveSection] =
     useState<Section>("overview");
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
 
   const [repositoryId, setRepositoryId] = useState("");
   const [repository, setRepository] =
@@ -633,7 +678,7 @@ export default function WorkspacePage() {
     return (
       <main className="workspace-page">
         <div className="workspace-loading">
-          <div className="assistant-avatar">R</div>
+          <img src="/reposage-mark.svg" alt="RepoSage" className="assistant-logo" />
           <h2>Loading your repository</h2>
           <p>Retrieving repository information and file structure...</p>
         </div>
@@ -646,7 +691,7 @@ export default function WorkspacePage() {
       <main className="workspace-page">
         <header className="workspace-topbar">
           <a href="/" className="workspace-brand">
-            <span className="brand-mark">R</span>
+            <img src="/reposage-mark.svg" alt="" className="brand-logo" />
             <span>RepoSage</span>
           </a>
           <a href="/" className="workspace-back-link">
@@ -669,10 +714,15 @@ export default function WorkspacePage() {
   return (
     <main className="workspace-page">
       <header className="workspace-topbar">
-        <a href="/" className="workspace-brand">
-          <span className="brand-mark">R</span>
-          <span>RepoSage</span>
-        </a>
+        <div className="workspace-brand-group">
+          <button type="button" className="sidebar-toggle" onClick={() => setIsSidebarCollapsed((value) => !value)} aria-label={isSidebarCollapsed ? "Show sidebar" : "Hide sidebar"} title={isSidebarCollapsed ? "Show sidebar" : "Hide sidebar"}>
+            {isSidebarCollapsed ? "☰" : "‹"}
+          </button>
+          <a href="/" className="workspace-brand">
+            <img src="/reposage-mark.svg" alt="" className="brand-logo" />
+            <span>RepoSage</span>
+          </a>
+        </div>
 
         <div className="workspace-topbar-right">
           <span className="repository-status">
@@ -686,7 +736,7 @@ export default function WorkspacePage() {
         </div>
       </header>
 
-      <div className="workspace-layout">
+      <div className={`workspace-layout ${isSidebarCollapsed ? "sidebar-collapsed" : ""}`}>
         <aside className="workspace-sidebar">
           <div className="sidebar-repository">
             <span className="sidebar-eyebrow">WORKSPACE</span>
@@ -1341,7 +1391,7 @@ export default function WorkspacePage() {
                 </div>
 
                 <div className="message-content">
-                  <p>{message.content}</p>
+                  <AssistantMessage content={message.content} />
 
                   {message.citations &&
                     message.citations.length > 0 && (
