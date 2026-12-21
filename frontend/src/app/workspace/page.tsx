@@ -1341,7 +1341,7 @@ export default function WorkspacePage() {
         <aside className="workspace-assistant">
           <div className="assistant-header">
             <div className="assistant-heading">
-              <div className="assistant-avatar">R</div>
+              <img src="/reposage-mark.svg" alt="RepoSage" className="assistant-logo" />
 
               <div>
                 <strong>RepoSage AI</strong>
