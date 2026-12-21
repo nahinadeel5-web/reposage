@@ -1,4 +1,5 @@
 
+import logging
 import os
 import shutil
 import tempfile
@@ -327,6 +328,7 @@ def search_repository(
         raise
 
     except Exception as error:
+        logging.exception("RepoSage semantic search failed")
         raise HTTPException(
             status_code=503,
             detail="The AI search service is unavailable.",
@@ -351,6 +353,7 @@ def ask_repository(
         raise
 
     except Exception as error:
+        logging.exception("RepoSage question answering failed")
         raise HTTPException(
             status_code=503,
             detail="The AI assistant is unavailable.",
