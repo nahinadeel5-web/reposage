@@ -4095,3 +4095,46 @@ button.architecture-node:focus-visible {
     grid-template-columns: 190px minmax(0, 1fr) !important;
   }
 }
+
+
+/* RepoSage conversation-first workspace */
+.workspace-brand-group{display:flex;align-items:center;gap:14px;min-width:0}
+.brand-logo{width:34px;height:34px;display:block;object-fit:contain}
+.sidebar-toggle{width:36px;height:36px;display:grid;place-items:center;flex-shrink:0;border:1px solid #34445a;border-radius:9px;background:#172333;color:#dce7f7;font-size:22px;cursor:pointer}
+.sidebar-toggle:hover{background:#243650;border-color:#6888bd}
+.workspace-layout{grid-template-columns:250px minmax(0,1fr)!important;grid-template-rows:minmax(190px,30vh) minmax(520px,1fr);align-items:stretch;min-height:calc(100vh - 65px);overflow:visible}
+.workspace-sidebar{grid-column:1;grid-row:1 / span 2;min-width:0;transition:opacity .18s ease}
+.workspace-main{grid-column:2;grid-row:1;min-height:0;max-height:30vh;overflow:auto;border-bottom:1px solid #293748}
+.workspace-content{padding:18px 26px}
+.workspace-assistant{grid-column:2;grid-row:2;min-width:0;width:100%;height:auto;min-height:520px;max-height:none;overflow:hidden;border-left:0;border-top:0}
+.workspace-layout.sidebar-collapsed{grid-template-columns:0 minmax(0,1fr)!important}
+.workspace-layout.sidebar-collapsed .workspace-sidebar{width:0;padding:0;border:0;opacity:0;overflow:hidden;pointer-events:none}
+.workspace-layout.sidebar-collapsed .workspace-main,.workspace-layout.sidebar-collapsed .workspace-assistant{grid-column:2}
+.assistant-header{padding:18px 26px}
+.assistant-logo{width:38px;height:38px;object-fit:contain;flex-shrink:0}
+.assistant-context{margin:0 26px 12px}
+.chat-messages{padding:24px 5.5%;gap:26px}
+.message-author strong{font-size:14px}
+.message-content{padding-left:0;color:#d1dbea}
+.message-content p{font-size:15px;line-height:1.85}
+.assistant-formatted-message{display:flex;flex-direction:column;gap:13px}
+.assistant-formatted-message p{margin:0}
+.assistant-response-heading{margin:7px 0 0;color:#eef3fb;font-size:16px;font-weight:650}
+.assistant-response-list{margin:0;padding-left:25px;display:flex;flex-direction:column;gap:8px}
+.assistant-response-list li{padding-left:3px;font-size:15px;line-height:1.8}
+.assistant-formatted-message strong{color:#f2f6ff;font-weight:700}
+.assistant-formatted-message code{padding:2px 6px;border:1px solid #35465d;border-radius:5px;background:#172536;color:#b9d0ff;font-size:.9em}
+.assistant-code-block{margin:0;padding:16px;overflow:auto;border:1px solid #34465d;border-radius:9px;background:#101a27;color:#d8e5f8;font:13px/1.7 var(--mono)}
+.chat-input-area{margin:14px 5.5% 12px;padding:15px 17px}
+.chat-input-area textarea{min-height:84px;font-size:16px;line-height:1.75}
+.chat-input-footer span{font-size:12px}
+.chat-input-footer button{width:40px;height:40px}
+.assistant-disclaimer{margin:0 5.5% 15px;font-size:12px}
+.workspace-page,.workspace-sidebar,.workspace-main,.workspace-assistant{font-size:14px}
+.workspace-nav-item,.tree-item,.recent-file-details,.sidebar-repo-url,.workspace-heading p,.metric-caption,.language-row-heading,.citation-details{font-size:13px}
+.sidebar-eyebrow,.sidebar-section-label,.suggestions-label{font-size:11px}
+.suggested-questions{padding:12px 5.5%;flex-direction:row;flex-wrap:wrap}
+.suggested-questions button{width:auto;font-size:13px;padding:10px 14px}
+@media(max-width:1100px){.workspace-layout{grid-template-columns:220px minmax(0,1fr)!important}.workspace-content{padding:16px}}
+@media(max-width:900px){.workspace-layout{display:grid;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto minmax(560px,1fr)}.workspace-sidebar{grid-column:1;grid-row:1;width:100%;max-height:220px}.workspace-main{grid-column:1;grid-row:2;max-height:none;min-height:180px}.workspace-assistant{grid-column:1;grid-row:3;min-height:560px}.workspace-layout.sidebar-collapsed{grid-template-columns:minmax(0,1fr)!important}.workspace-layout.sidebar-collapsed .workspace-sidebar{display:none}}
+@media(max-width:600px){.workspace-topbar{gap:12px}.workspace-brand-group{gap:8px}.workspace-layout{grid-template-rows:auto auto minmax(560px,1fr)}.assistant-header{padding:15px}.chat-messages{padding:18px 15px}.chat-input-area{margin:12px 15px}}
