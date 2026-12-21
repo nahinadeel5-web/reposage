@@ -354,9 +354,12 @@ def ask_repository(
 
     except Exception as error:
         logging.exception("RepoSage question answering failed")
+        # Surface a concise diagnostic so the deployed frontend can show
+        # the real failure instead of masking every provider/search issue.
+        diagnostic = f"{type(error).__name__}: {str(error)[:300]}"
         raise HTTPException(
             status_code=503,
-            detail="The AI assistant is unavailable.",
+            detail=f"The AI assistant failed: {diagnostic}",
         ) from error
 
 
