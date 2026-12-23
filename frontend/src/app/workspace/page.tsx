@@ -1346,9 +1346,8 @@ export default function WorkspacePage() {
 
               <div>
                 <strong>RepoSage AI</strong>
-                <span>
-                  <span className="status-dot" /> Connected
-                </span>
+                <span className="assistant-subtitle">Your codebase, explained</span>
+                <span className="assistant-connection"><span className="status-dot" /> Connected · Repository context active</span>
               </div>
             </div>
 
@@ -1366,7 +1365,8 @@ export default function WorkspacePage() {
 
           <div className="assistant-context">
             <span className="context-icon">⌘</span>
-            <span>Context: {repository.repository}</span>
+            <span>ASK YOUR CODEBASE</span>
+            <strong>{repository.owner}/{repository.repository}</strong>
           </div>
 
           <div className="chat-messages">
