@@ -3,6 +3,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
+import ThemeToggle from "@/components/ThemeToggle";
 import {
   reposageApi,
   type RepositoryDashboard,
@@ -678,7 +679,7 @@ export default function WorkspacePage() {
     return (
       <main className="workspace-page">
         <div className="workspace-loading">
-          <img src="/reposage-mark.svg" alt="RepoSage" className="assistant-logo" />
+          <span className="assistant-logo-wordmark">RS</span>
           <h2>Loading your repository</h2>
           <p>Retrieving repository information and file structure...</p>
         </div>
@@ -691,12 +692,12 @@ export default function WorkspacePage() {
       <main className="workspace-page">
         <header className="workspace-topbar">
           <a href="/" className="workspace-brand">
-            <img src="/reposage-mark.svg" alt="" className="brand-logo" />
+            
             <span>RepoSage</span>
           </a>
-          <a href="/" className="workspace-back-link">
+          <div className="workspace-topbar-actions"><ThemeToggle /><div className="workspace-topbar-actions"><ThemeToggle /><a href="/" className="workspace-back-link">
             Back to home
-          </a>
+          </a></div></div>
         </header>
 
         <div className="workspace-error">
@@ -1382,7 +1383,7 @@ export default function WorkspacePage() {
                   {message.role === "user" ? (
                     <span className="user-avatar">You</span>
                   ) : (
-                    <img src="/reposage-mark.svg" alt="" className="message-ai-avatar message-ai-logo" />
+                    <span className="message-ai-avatar message-ai-logo">RS</span>
                   )}
 
                   <strong>
