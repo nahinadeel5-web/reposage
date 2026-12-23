@@ -39,6 +39,7 @@ const navigation: {
   label: string;
   icon: string;
 }[] = [
+  { id: "assistant", label: "AI workspace", icon: "✳" },
   { id: "overview", label: "Overview", icon: "◫" },
   { id: "files", label: "File explorer", icon: "⌘" },
   { id: "architecture", label: "Architecture", icon: "⌘" },
