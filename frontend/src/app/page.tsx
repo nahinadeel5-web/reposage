@@ -128,17 +128,13 @@ export default function Home() {
           </div>
 
           <h1>
-            Understand your
+            Your codebase.
             <br />
-            your code
-            <br />
-            <span>from the inside.</span>
+            <span>Finally understood.</span>
           </h1>
 
           <p className="hero-description">
-            Understand unfamiliar repositories, trace application logic
-            and explore architecture. Ask better questions about the code
-            you actually have.
+            Explore unfamiliar repositories, follow the architecture, and get clear answers grounded in the code you actually have.
           </p>
 
           <form className="repository-form" onSubmit={handleAnalyze}>
@@ -363,8 +359,7 @@ export default function Home() {
             </h2>
           </div>
           <p>
-            A set of focused tools to help you move from reading
-            individual files to understanding the whole system.
+            From the first file to the full architecture, RepoSage helps you see how your software actually works.
           </p>
         </div>
 
@@ -400,7 +395,7 @@ export default function Home() {
         <a href="#" className="brand">
           <span className="brand-lockup"><span className="brand-glyph">RS</span><span className="brand-wordmark">RepoSage<span>.</span><small>CODE INTELLIGENCE</small></span></span>
         </a>
-        <span className="footer-motto">Code deserves to be understood.</span>
+        <span className="footer-motto">Clarity for every codebase.</span>
         <span className="footer-copy">© 2026 RepoSage</span>
       </footer>
     </main>
