@@ -12,7 +12,7 @@ import {
   type CodeSearchResult,
 } from "@/lib/reposage-api";
 
-type Section = "overview" | "files" | "architecture" | "search";
+type Section = "assistant" | "overview" | "files" | "architecture" | "search";
 
 type FileNode = {
   name: string;
@@ -376,7 +376,7 @@ function FileTree({
 
 export default function WorkspacePage() {
   const [activeSection, setActiveSection] =
-    useState<Section>("overview");
+    useState<Section>("assistant");
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
 
   const [repositoryId, setRepositoryId] = useState("");
@@ -737,7 +737,7 @@ export default function WorkspacePage() {
         </div>
       </header>
 
-      <div className={`workspace-layout ${isSidebarCollapsed ? "sidebar-collapsed" : ""}`}>
+      <div className={`workspace-layout ${isSidebarCollapsed ? "sidebar-collapsed" : ""} ${activeSection === "assistant" ? "assistant-view" : "content-view"}`}>
         <aside className="workspace-sidebar">
           <div className="sidebar-repository">
             <span className="sidebar-eyebrow">WORKSPACE</span>
