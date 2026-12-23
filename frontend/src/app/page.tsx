@@ -28,7 +28,7 @@ const features = [
     icon: "</>",
     title: "Evidence-based answers",
     description:
-      "Ask questions about your codebase and get explanations grounded in retrieved source files and line references.",
+      "Ask questions about codebasebase and get explanations grounded in retrieved source files and line references.",
     tag: "INVESTIGATE",
   },
 ];
@@ -128,11 +128,11 @@ export default function Home() {
           </div>
 
           <h1>
-            Get to know
+            Understand your
             <br />
             your code
             <br />
-            <span>inside out.</span>
+            <span>from the inside.</span>
           </h1>
 
           <p className="hero-description">
@@ -142,7 +142,7 @@ export default function Home() {
           </p>
 
           <form className="repository-form" onSubmit={handleAnalyze}>
-            <label htmlFor="repository-url">START WITH A REPOSITORY</label>
+            <label htmlFor="repository-url">ANALYZE YOUR FIRST REPOSITORY</label>
 
             <div className="repository-input-row">
               <div className="input-wrapper">
@@ -342,21 +342,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="product-demo-section" aria-label="RepoSage product preview">
-        <div className="product-demo-heading">
-          <div><span className="demo-kicker">INSIDE THE WORKSPACE</span><h2>Everything connected.<br /><span>Nothing buried.</span></h2></div>
-          <p>Move naturally between your repository structure, real source code and an AI assistant that can explain what it finds.</p>
-        </div>
-        <div className="product-demo-window">
-          <div className="demo-window-bar"><span className="demo-window-dots"><i/><i/><i/></span><span>reposage / taskboard / src</span><span className="demo-live"><i/> LIVE WORKSPACE</span></div>
-          <div className="demo-workbench">
-            <aside className="demo-file-pane"><div className="demo-pane-label">EXPLORER</div><strong>⌄ src</strong><span className="demo-tree-indent">⌄ components</span><span className="demo-tree-file">▤ Button.tsx</span><span className="demo-tree-file selected">▤ TaskBoard.tsx</span><span className="demo-tree-indent">› hooks</span><span>› public</span><span>▤ package.json</span></aside>
-            <div className="demo-code-pane"><div className="demo-code-tab">◈ TaskBoard.tsx <span>TSX</span></div><div className="demo-code-lines"><p><b>01</b> <em>import</em> { "{ useState }" } <em>from</em> <i>'react'</i>;</p><p><b>02</b></p><p><b>03</b> <em>export default function</em> <strong>TaskBoard</strong>() {"{"}</p><p><b>04</b> &nbsp; <em>const</em> [tasks, setTasks] = useState([]);</p><p><b>05</b> &nbsp; <em>return</em> (</p><p><b>06</b> &nbsp;&nbsp; &lt;main className=<i>"task-board"</i>&gt;</p><p><b>07</b> &nbsp;&nbsp;&nbsp; ...</p><p><b>08</b> &nbsp; );</p><p><b>09</b> {"}"}</p></div></div>
-            <aside className="demo-ai-pane"><div className="demo-ai-title"><span>RS</span><div><strong>RepoSage AI</strong><small>Repository-aware assistant</small></div></div><div className="demo-ai-question">How is task state managed?</div><p>Tasks are stored in component state and persisted locally. The board updates when task actions call the state setter.</p><div className="demo-ai-source">↗ TaskBoard.tsx · lines 4–8</div><div className="demo-ai-input">Ask about this codebase… <span>↗</span></div></aside>
-          </div>
-        </div>
-      </section>
-
       <section className="capability-strip" id="workflow">
         <div className="strip-heading">ONE WORKSPACE</div>
         <div className="strip-item"><span>01</span> Explore source code</div>
@@ -372,9 +357,9 @@ export default function Home() {
               BUILT FOR COMPLEX CODE
             </div>
             <h2>
-              Less searching.
+              Stop guessing.
               <br />
-              <span>More understanding.</span>
+              <span>Understand the code.</span>
             </h2>
           </div>
           <p>
@@ -402,9 +387,9 @@ export default function Home() {
       <section className="closing-section" id="about">
         <div className="closing-index">REPOSAGE / CODE INTELLIGENCE</div>
         <h2>
-          Your codebase has a story.
+          Make sense of every file.
           <br />
-          <span>Understand every layer.</span>
+          <span>See how your software fits together.</span>
         </h2>
         <a href="#analyze" className="closing-button">
           Analyze a repository <span>↗</span>
