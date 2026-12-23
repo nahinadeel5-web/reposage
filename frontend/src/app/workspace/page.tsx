@@ -693,7 +693,7 @@ export default function WorkspacePage() {
         <header className="workspace-topbar">
           <a href="/" className="workspace-brand">
             
-            <span>RepoSage</span>
+            <span className="workspace-brand-lockup"><span className="brand-glyph">RS</span><span>RepoSage<span>.</span><small>CODE INTELLIGENCE</small></span></span>
           </a>
           <div className="workspace-topbar-actions"><ThemeToggle /><a href="/" className="workspace-back-link">
             Back to home
