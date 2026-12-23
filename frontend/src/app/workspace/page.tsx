@@ -697,7 +697,7 @@ export default function WorkspacePage() {
           </a>
           <div className="workspace-topbar-actions"><ThemeToggle /><a href="/" className="workspace-back-link">
             Back to home
-          </a></div></div>
+          </a></div>
         </header>
 
         <div className="workspace-error">
@@ -1342,7 +1342,7 @@ export default function WorkspacePage() {
         <aside className="workspace-assistant">
           <div className="assistant-header">
             <div className="assistant-heading">
-              <img src="/reposage-mark.svg" alt="RepoSage" className="assistant-logo" />
+              <span className="assistant-logo-wordmark">RS</span>
 
               <div>
                 <strong>RepoSage AI</strong>
