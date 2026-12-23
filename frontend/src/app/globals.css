@@ -4303,3 +4303,6 @@ body { background:#f7f5fb; color:#30283d; }
  .navbar { padding:0 6%; }
  .nav-links { display:none; }
 }
+
+.brand-mark-image { width:36px; height:36px; display:block; object-fit:contain; }
+.message-ai-logo { width:34px; height:34px; object-fit:contain; padding:2px; border-radius:10px; background:#eee6f8; border:1px solid #e3d8f0; }
