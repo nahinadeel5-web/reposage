@@ -1382,7 +1382,7 @@ export default function WorkspacePage() {
                   {message.role === "user" ? (
                     <span className="user-avatar">You</span>
                   ) : (
-                    <span className="message-ai-avatar">R</span>
+                    <img src="/reposage-mark.svg" alt="" className="message-ai-avatar message-ai-logo" />
                   )}
 
                   <strong>
