@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, type FormEvent } from "react";
@@ -6,47 +5,43 @@ import { useRouter } from "next/navigation";
 import { reposageApi } from "@/lib/reposage-api";
 import ThemeToggle from "@/components/ThemeToggle";
 
-const features = [
+const productFeatures = [
   {
-    number: "01",
+    index: "01",
     icon: "⌕",
-    title: "Semantic code search",
+    title: "Find the code that matters",
     description:
-      "Search your repository by intent. Find functions, implementation details and logic without knowing exactly where they live.",
-    tag: "DISCOVER",
+      "Search by intent, not filenames. Trace the implementation across your repository and open the exact source file.",
+    detail: "SEMANTIC CODE SEARCH",
   },
   {
-    number: "02",
+    index: "02",
     icon: "⌘",
-    title: "Architecture intelligence",
+    title: "See how the system fits together",
     description:
-      "Explore how modules, services, components and dependencies fit together across your application.",
-    tag: "UNDERSTAND",
+      "Explore repository structure, detected languages, indexed code and the relationships that help explain a project.",
+    detail: "REPOSITORY INTELLIGENCE",
   },
   {
-    number: "03",
-    icon: "</>",
-    title: "Evidence-based answers",
+    index: "03",
+    icon: "✳",
+    title: "Ask questions. Get evidence.",
     description:
-      "Ask questions about codebasebase and get explanations grounded in retrieved source files and line references.",
-    tag: "INVESTIGATE",
+      "Understand unfamiliar code with AI answers grounded in retrieved source files and clickable line references.",
+    detail: "CODE-AWARE AI",
   },
 ];
 
 export default function Home() {
   const router = useRouter();
-
   const [repositoryUrl, setRepositoryUrl] = useState("");
   const [message, setMessage] = useState("");
   const [isImporting, setIsImporting] = useState(false);
 
   async function handleAnalyze(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-
     if (isImporting) return;
-
     const url = repositoryUrl.trim();
-
     let parsedUrl: URL;
 
     try {
@@ -56,347 +51,175 @@ export default function Home() {
       return;
     }
 
-    const validPath = parsedUrl.pathname
-      .split("/")
-      .filter(Boolean);
-
+    const parts = parsedUrl.pathname.split("/").filter(Boolean);
     if (
       parsedUrl.protocol !== "https:" ||
       parsedUrl.hostname !== "github.com" ||
       parsedUrl.search ||
       parsedUrl.hash ||
-      validPath.length !== 2 ||
-      !/^[A-Za-z0-9_.-]+$/.test(validPath[0]) ||
-      !/^[A-Za-z0-9_.-]+$/.test(validPath[1].replace(/\.git$/i, "")) ||
-      validPath[0] === "." ||
-      validPath[1].replace(/\.git$/i, "") === "."
+      parts.length !== 2 ||
+      !/^[A-Za-z0-9_.-]+$/.test(parts[0]) ||
+      !/^[A-Za-z0-9_.-]+$/.test(parts[1].replace(/\.git$/i, "")) ||
+      parts[0] === "." ||
+      parts[1].replace(/\.git$/i, "") === "."
     ) {
       setMessage("Enter a valid public GitHub repository URL.");
       return;
     }
 
     setIsImporting(true);
-    setMessage("Connecting to GitHub and importing your repository...");
-
+    setMessage("Connecting to GitHub and indexing your repository...");
     try {
       const result = await reposageApi.importRepository(url);
-
-      if (!result.repository_id) {
-        throw new Error("The import completed without a repository ID.");
-      }
-
-      setMessage("Import successful! Opening your workspace...");
-
-      router.push(
-        `/workspace/?repositoryId=${encodeURIComponent(result.repository_id)}`
-      );
+      if (!result.repository_id) throw new Error("The import completed without a repository ID.");
+      setMessage("Repository ready. Opening your workspace...");
+      router.push(`/workspace/?repositoryId=${encodeURIComponent(result.repository_id)}`);
     } catch (error) {
-      setMessage(
-        error instanceof Error
-          ? error.message
-          : "Repository import failed. Please try again."
-      );
-
+      setMessage(error instanceof Error ? error.message : "Repository import failed. Please try again.");
       setIsImporting(false);
     }
   }
 
   return (
-    <main className="site-shell">
-      <nav className="navbar">
-        <a href="#" className="brand" aria-label="RepoSage home">
-          <span className="brand-lockup"><span className="brand-glyph">RS</span><span className="brand-wordmark">RepoSage<span>.</span><small>CODE INTELLIGENCE</small></span></span>
+    <main className="cr-site">
+      <nav className="cr-nav">
+        <a href="#" className="cr-brand" aria-label="RepoSage home">
+          <span className="cr-brand-mark">R</span>
+          <span>RepoSage<span className="cr-brand-period">.</span></span>
         </a>
-
-        <div className="nav-links">
-          <a href="#capabilities">Capabilities</a>
+        <div className="cr-nav-links">
+          <a href="#platform">Platform</a>
           <a href="#workflow">How it works</a>
-          <a href="#about">About</a>
+          <a href="#capabilities">Capabilities</a>
         </div>
-
-        <div className="nav-actions"><ThemeToggle />
-        <a href="/workspace/" className="nav-cta">
-          Open workspace <span>↗</span>
-        </a></div>
+        <div className="cr-nav-actions">
+          <ThemeToggle />
+          <a href="/workspace/" className="cr-login-link">Open workspace</a>
+          <a href="#connect" className="cr-nav-cta">Analyze a repository <span>↗</span></a>
+        </div>
       </nav>
 
-      <section className="hero" id="analyze">
-        <div className="hero-copy">
-          <div className="eyebrow">
-            <span className="eyebrow-line" />
-            CODEBASE INTELLIGENCE / 01
-          </div>
-
-          <h1>
-            Your codebase.
-            <br />
-            <span>Finally understood.</span>
-          </h1>
-
-          <p className="hero-description">
-            Explore unfamiliar repositories, follow the architecture, and get clear answers grounded in the code you actually have.
+      <section className="cr-hero" id="platform">
+        <div className="cr-hero-copy">
+          <div className="cr-kicker"><span className="cr-kicker-dot" /> AI-POWERED CODEBASE INTELLIGENCE</div>
+          <h1>Know your codebase.<br /><span>Not just your code.</span></h1>
+          <p className="cr-hero-lede">
+            RepoSage helps you understand unfamiliar projects, find the right implementation, and get clear answers grounded in your actual source code.
           </p>
-
-          <form className="repository-form" onSubmit={handleAnalyze}>
-            <label htmlFor="repository-url">ANALYZE YOUR FIRST REPOSITORY</label>
-
-            <div className="repository-input-row">
-              <div className="input-wrapper">
-                <span className="input-prefix">GH</span>
-
+          <form className="cr-import-card" id="connect" onSubmit={handleAnalyze}>
+            <label htmlFor="repository-url">START WITH A GITHUB REPOSITORY</label>
+            <div className="cr-import-row">
+              <div className="cr-url-field">
+                <span className="cr-github-mark">GH</span>
                 <input
                   id="repository-url"
                   type="url"
                   value={repositoryUrl}
-                  onChange={(event) => {
-                    setRepositoryUrl(event.target.value);
-                    setMessage("");
-                  }}
-                  placeholder="github.com/owner/repository"
+                  onChange={(event) => { setRepositoryUrl(event.target.value); setMessage(""); }}
+                  placeholder="https://github.com/owner/repository"
                   aria-label="GitHub repository URL"
                   disabled={isImporting}
                   required
                 />
               </div>
-
-              <button
-                type="submit"
-                className="analyze-button"
-                disabled={isImporting}
-                aria-busy={isImporting}
-              >
-                {isImporting ? "Importing..." : "Analyze"}
-                <span>{isImporting ? "…" : "↗"}</span>
+              <button type="submit" disabled={isImporting}>
+                {isImporting ? "Importing…" : "Analyze repository"} <span>↗</span>
               </button>
             </div>
-
-            {message && (
-              <p className="form-message" role="status" aria-live="polite">
-                {message}
-              </p>
-            )}
+            {message && <p className="cr-form-message" role="status" aria-live="polite">{message}</p>}
+            <div className="cr-form-foot"><span>↗ Public GitHub repositories</span><span>·</span><span>No installation required</span></div>
           </form>
-
-          <div className="hero-meta">
-            <span><i /> Public repositories</span>
-            <span><i /> No installation required</span>
-          </div>
         </div>
 
-        <div className="hero-visual">
-          <div className="visual-caption">
-            <span>01 — REPOSITORY OVERVIEW</span>
-            <span className="caption-live"><i /> PRODUCT PREVIEW</span>
-          </div>
-
-          <div className="workspace-window">
-            <div className="workspace-topbar">
-              <div className="window-dots">
-                <i />
-                <i />
-                <i />
-              </div>
-              <div className="window-title">
-                <span>reposage</span> / workspace
-              </div>
-              <div className="window-actions">•••</div>
+        <div className="cr-product-stage" aria-label="RepoSage product preview">
+          <div className="cr-stage-glow" />
+          <div className="cr-stage-topline"><span>REPOSAGE WORKSPACE</span><span className="cr-live-label"><i /> LIVE PRODUCT PREVIEW</span></div>
+          <div className="cr-product-window">
+            <div className="cr-window-bar">
+              <div className="cr-window-dots"><i /><i /><i /></div>
+              <div className="cr-window-path">reposage <span>/</span> workspace <span>/</span> assistant</div>
+              <span className="cr-window-menu">•••</span>
             </div>
-
-            <div className="workspace-content">
-              <aside className="workspace-sidebar">
-                <div className="sidebar-brand">
-                  <span className="mini-mark">R</span>
-                  <span>WORKSPACE</span>
-                </div>
-
-                <div className="sidebar-section-label">PROJECT</div>
-                <div className="sidebar-project">
-                  <span className="project-icon">◈</span>
-                  <span>sample-project</span>
-                  <span className="project-chevron">⌄</span>
-                </div>
-
-                <div className="sidebar-menu">
-                  <div className="sidebar-menu-item active">
-                    <span>▦</span> Overview
-                  </div>
-                  <div className="sidebar-menu-item">
-                    <span>⌘</span> Architecture
-                  </div>
-                  <div className="sidebar-menu-item">
-                    <span>⌕</span> Code search
-                  </div>
-                  <div className="sidebar-menu-item">
-                    <span>◫</span> File explorer
-                  </div>
-                </div>
-
-                <div className="sidebar-section-label source-label">
-                  SOURCE TREE
-                </div>
-                <div className="source-tree">
-                  <div>⌄ <span className="tree-folder">src</span></div>
-                  <div className="tree-nested">⌄ <span>components</span></div>
-                  <div className="tree-file">◈ <span>Header.tsx</span></div>
-                  <div className="tree-file">◈ <span>Button.tsx</span></div>
-                  <div>› <span className="tree-folder">api</span></div>
-                  <div>› <span className="tree-folder">database</span></div>
-                  <div className="tree-file">◈ <span>main.py</span></div>
-                </div>
-
-                <div className="sidebar-bottom">
-                  <span className="avatar">RS</span>
-                  <span>Repository session</span>
-                </div>
+            <div className="cr-app-shell">
+              <aside className="cr-app-sidebar">
+                <div className="cr-app-workspace"><span className="cr-app-glyph">R</span><span>WORKSPACE</span></div>
+                <div className="cr-app-repo-label">CURRENT REPOSITORY</div>
+                <div className="cr-app-repo"><span>◈</span> sample-project <b>⌄</b></div>
+                <div className="cr-app-nav-label">YOUR TOOLKIT</div>
+                <div className="cr-app-nav active"><span>✳</span> AI workspace</div>
+                <div className="cr-app-nav"><span>◫</span> Overview</div>
+                <div className="cr-app-nav"><span>⌘</span> File explorer</div>
+                <div className="cr-app-nav"><span>⌁</span> Architecture</div>
+                <div className="cr-app-nav"><span>⌕</span> Code search</div>
+                <div className="cr-app-sidebar-bottom"><span className="cr-online-dot" /> Repository indexed</div>
               </aside>
-
-              <div className="workspace-main">
-                <div className="workspace-breadcrumb">
-                  PROJECTS <span>/</span> SAMPLE-PROJECT
+              <section className="cr-app-chat">
+                <div className="cr-chat-top">
+                  <div><span className="cr-ai-orb">✳</span><div><strong>RepoSage AI</strong><small>Repository context active</small></div></div>
+                  <span className="cr-context-chip">sample-project</span>
                 </div>
-
-                <div className="workspace-heading">
-                  <div>
-                    <div className="project-status">
-                      <i /> ANALYSIS COMPLETE
-                    </div>
-                    <h2>Repository overview</h2>
-                    <p>A high-level look at your codebase.</p>
-                  </div>
-                  <div className="branch-pill">⑂ main</div>
-                </div>
-
-                <div className="metric-grid">
-                  <div className="metric-card">
-                    <span className="metric-label">FILES INDEXED</span>
-                    <strong>248</strong>
-                    <small>Source files</small>
-                  </div>
-                  <div className="metric-card">
-                    <span className="metric-label">LANGUAGES</span>
-                    <strong>06</strong>
-                    <small>Detected</small>
-                  </div>
-                  <div className="metric-card">
-                    <span className="metric-label">CODE CHUNKS</span>
-                    <strong>1,024</strong>
-                    <small>Searchable sections</small>
+                <div className="cr-chat-body">
+                  <div className="cr-chat-welcome">Good afternoon. <span>What are we exploring?</span></div>
+                  <p className="cr-chat-hint">Ask questions about the architecture, implementation, or any file in your repository.</p>
+                  <div className="cr-user-bubble">Where is authentication handled in this project?</div>
+                  <div className="cr-ai-answer">
+                    <div className="cr-answer-label"><span className="cr-ai-mini">✳</span> REPOSAGE AI <span className="cr-answer-status">ANSWER WITH EVIDENCE</span></div>
+                    <p>Authentication is handled by the API middleware. The request flow validates the session before protected routes are reached.</p>
+                    <div className="cr-source-card"><span className="cr-source-icon">⌘</span><span><b>src / middleware / auth.ts</b><small>Lines 18–46 · Source reference</small></span><span className="cr-source-arrow">↗</span></div>
+                    <div className="cr-source-card"><span className="cr-source-icon">⌘</span><span><b>src / routes / session.ts</b><small>Lines 7–29 · Source reference</small></span><span className="cr-source-arrow">↗</span></div>
                   </div>
                 </div>
-
-                <div className="workspace-panels">
-                  <div className="panel language-panel">
-                    <div className="panel-topline">
-                      <span>LANGUAGE BREAKDOWN</span>
-                      <span className="panel-menu">•••</span>
-                    </div>
-                    <div className="language-total">
-                      <strong>06</strong>
-                      <span>languages found</span>
-                    </div>
-                    <div className="language-stack">
-                      <i className="lang-python" />
-                      <i className="lang-typescript" />
-                      <i className="lang-css" />
-                      <i className="lang-other" />
-                    </div>
-                    <div className="language-list">
-                      <span><i className="legend-python" /> Python <b>42%</b></span>
-                      <span><i className="legend-typescript" /> TypeScript <b>31%</b></span>
-                      <span><i className="legend-css" /> CSS <b>17%</b></span>
-                    </div>
-                  </div>
-
-                  <div className="panel insight-panel">
-                    <div className="panel-topline">
-                      <span>CODEBASE INSIGHT</span>
-                      <span className="insight-symbol">✳</span>
-                    </div>
-                    <div className="insight-title">
-                      Understand the connections.
-                    </div>
-                    <p>
-                      Explore how application components communicate
-                      across the project.
-                    </p>
-                    <span className="text-link">Explore architecture ↗</span>
-                  </div>
-                </div>
-
-                <div className="workspace-query">
-                  <span className="query-icon">⌕</span>
-                  <span>Ask anything about this repository...</span>
-                  <kbd>↵</kbd>
-                </div>
-              </div>
+                <div className="cr-chat-composer"><span>Ask anything about this codebase…</span><b>↑</b></div>
+              </section>
             </div>
           </div>
-
-          <div className="visual-footnote">
-            <span>FIG 01.</span> A clearer view of your codebase.
-          </div>
+          <div className="cr-stage-caption"><span>01 / CODEBASE-AWARE AI</span><span>Explore · Understand · Build with confidence</span></div>
         </div>
       </section>
 
-      <section className="capability-strip" id="workflow">
-        <div className="strip-heading">ONE WORKSPACE</div>
-        <div className="strip-item"><span>01</span> Explore source code</div>
-        <div className="strip-item"><span>02</span> Understand architecture</div>
-        <div className="strip-item"><span>03</span> Ask with evidence</div>
+      <section className="cr-proof-strip">
+        <span>ONE PLACE TO UNDERSTAND YOUR SOFTWARE</span>
+        <div><i>✳</i> Ask your codebase</div><div><i>⌕</i> Search by intent</div><div><i>⌘</i> Follow source references</div>
       </section>
 
-      <section className="capabilities-section" id="capabilities">
-        <div className="section-heading">
-          <div>
-            <div className="eyebrow">
-              <span className="eyebrow-line" />
-              BUILT FOR COMPLEX CODE
-            </div>
-            <h2>
-              Stop guessing.
-              <br />
-              <span>Understand the code.</span>
-            </h2>
-          </div>
-          <p>
-            From the first file to the full architecture, RepoSage helps you see how your software actually works.
-          </p>
+      <section className="cr-capabilities" id="capabilities">
+        <div className="cr-section-intro">
+          <div><div className="cr-kicker"><span className="cr-kicker-dot" /> THE REPOSAGE TOOLKIT</div><h2>From first file<br /><span>to full context.</span></h2></div>
+          <p>Everything you need to get oriented in a codebase and understand how the pieces fit together—without digging through every file by hand.</p>
         </div>
-
-        <div className="feature-grid">
-          {features.map((feature) => (
-            <article className="feature-card" key={feature.number}>
-              <div className="feature-card-top">
-                <span className="feature-icon">{feature.icon}</span>
-                <span className="feature-number">{feature.number}</span>
-              </div>
-              <div className="feature-tag">{feature.tag}</div>
+        <div className="cr-feature-grid">
+          {productFeatures.map((feature) => (
+            <article className="cr-feature-card" key={feature.index}>
+              <div className="cr-feature-top"><span className="cr-feature-icon">{feature.icon}</span><span>{feature.index}</span></div>
+              <div className="cr-feature-detail">{feature.detail}</div>
               <h3>{feature.title}</h3>
               <p>{feature.description}</p>
-              <span className="feature-corner">↗</span>
+              <span className="cr-feature-arrow">↗</span>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="closing-section" id="about">
-        <div className="closing-index">REPOSAGE / CODE INTELLIGENCE</div>
-        <h2>
-          Make sense of every file.
-          <br />
-          <span>See how your software fits together.</span>
-        </h2>
-        <a href="#analyze" className="closing-button">
-          Analyze a repository <span>↗</span>
-        </a>
+      <section className="cr-workflow" id="workflow">
+        <div className="cr-workflow-heading"><div className="cr-kicker"><span className="cr-kicker-dot" /> A SIMPLE WORKFLOW</div><h2>Get from unfamiliar<br /><span>to confident.</span></h2></div>
+        <div className="cr-steps">
+          <article><span>01</span><div className="cr-step-icon">GH</div><h3>Connect a repository</h3><p>Paste a public GitHub URL. RepoSage imports the project and prepares its source for exploration.</p></article>
+          <article><span>02</span><div className="cr-step-icon">⌕</div><h3>Build understanding</h3><p>Explore the file tree, review detected languages, and search for concepts across the codebase.</p></article>
+          <article><span>03</span><div className="cr-step-icon">✳</div><h3>Ask with context</h3><p>Chat with the repository and follow the source references behind each answer.</p></article>
+        </div>
       </section>
 
-      <footer className="footer">
-        <a href="#" className="brand">
-          <span className="brand-lockup"><span className="brand-glyph">RS</span><span className="brand-wordmark">RepoSage<span>.</span><small>CODE INTELLIGENCE</small></span></span>
-        </a>
-        <span className="footer-motto">Clarity for every codebase.</span>
-        <span className="footer-copy">© 2026 RepoSage</span>
+      <section className="cr-final-cta">
+        <div className="cr-kicker"><span className="cr-kicker-dot" /> YOUR NEXT REPOSITORY STARTS HERE</div>
+        <h2>Make the codebase<br /><span>make sense.</span></h2>
+        <p>Bring a repository. Ask better questions. Understand what you're working with.</p>
+        <a href="#connect">Analyze your repository <span>↗</span></a>
+      </section>
+
+      <footer className="cr-footer">
+        <a href="#" className="cr-brand"><span className="cr-brand-mark">R</span><span>RepoSage<span className="cr-brand-period">.</span></span></a>
+        <span>Codebase intelligence for people who build.</span>
+        <span>© 2026 RepoSage</span>
       </footer>
     </main>
   );
