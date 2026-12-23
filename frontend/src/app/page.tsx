@@ -104,12 +104,7 @@ export default function Home() {
     <main className="site-shell">
       <nav className="navbar">
         <a href="#" className="brand" aria-label="RepoSage home">
-          <span className="brand-mark">
-            <span />
-            <span />
-            <span />
-            <span />
-          </span>
+          <img src="/reposage-mark.svg" alt="" className="brand-mark-image" />
           <span className="brand-name">
             repo<span>sage</span>
           </span>
@@ -404,12 +399,7 @@ export default function Home() {
 
       <footer className="footer">
         <a href="#" className="brand">
-          <span className="brand-mark">
-            <span />
-            <span />
-            <span />
-            <span />
-          </span>
+          <img src="/reposage-mark.svg" alt="" className="brand-mark-image" />
           <span className="brand-name">
             repo<span>sage</span>
           </span>
