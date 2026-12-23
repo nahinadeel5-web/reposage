@@ -1,1 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none"><defs><linearGradient id="sage" x1="18" y1="14" x2="110" y2="116" gradientUnits="userSpaceOnUse"><stop stop-color="#9B8AFB"/><stop offset="1" stop-color="#5C45C8"/></linearGradient><linearGradient id="leaf" x1="50" y1="8" x2="80" y2="42" gradientUnits="userSpaceOnUse"><stop stop-color="#73D6B0"/><stop offset="1" stop-color="#27A987"/></linearGradient></defs><path d="M48 22C34 5 19 11 18 12c1 17 11 28 30 26" fill="url(#leaf)"/><path d="M64 36C65 14 83 6 103 10c-2 21-14 34-39 34" fill="url(#leaf)"/><path d="M42 45 14 64l28 19M86 45l28 19-28 19" stroke="url(#sage)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="m73 40-18 48" stroke="#6E58D6" stroke-width="10" stroke-linecap="round"/><circle cx="64" cy="105" r="7" fill="#38B995"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect x="3" y="3" width="58" height="58" rx="15" fill="#172536"/>
+  <path d="M25 21L14 32L25 43" stroke="#E8F1F4" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M39 21L50 32L39 43" stroke="#E8F1F4" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M35 17L29 47" stroke="#43B8B1" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="46" cy="15" r="4" fill="#43B8B1"/>
+</svg>
