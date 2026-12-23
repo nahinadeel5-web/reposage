@@ -695,7 +695,7 @@ export default function WorkspacePage() {
             
             <span>RepoSage</span>
           </a>
-          <div className="workspace-topbar-actions"><ThemeToggle /><div className="workspace-topbar-actions"><ThemeToggle /><a href="/" className="workspace-back-link">
+          <div className="workspace-topbar-actions"><ThemeToggle /><a href="/" className="workspace-back-link">
             Back to home
           </a></div></div>
         </header>
@@ -720,7 +720,7 @@ export default function WorkspacePage() {
             {isSidebarCollapsed ? "☰" : "‹"}
           </button>
           <a href="/" className="workspace-brand">
-            <img src="/reposage-mark.svg" alt="" className="brand-logo" />
+            
             <span>RepoSage</span>
           </a>
         </div>
@@ -731,9 +731,9 @@ export default function WorkspacePage() {
             {repository.status}
           </span>
 
-          <a href="/" className="workspace-back-link">
+          <div className="workspace-topbar-actions"><ThemeToggle /><a href="/" className="workspace-back-link">
             Back to home
-          </a>
+          </a></div>
         </div>
       </header>
 
