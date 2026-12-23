@@ -4,6 +4,7 @@
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { reposageApi } from "@/lib/reposage-api";
+import ThemeToggle from "@/components/ThemeToggle";
 
 const features = [
   {
@@ -104,10 +105,7 @@ export default function Home() {
     <main className="site-shell">
       <nav className="navbar">
         <a href="#" className="brand" aria-label="RepoSage home">
-          <img src="/reposage-mark.svg" alt="" className="brand-mark-image" />
-          <span className="brand-name">
-            repo<span>sage</span>
-          </span>
+          <span className="brand-name">RepoSage<span className="brand-period">.</span></span>
         </a>
 
         <div className="nav-links">
@@ -116,9 +114,10 @@ export default function Home() {
           <a href="#about">About</a>
         </div>
 
+        <div className="nav-actions"><ThemeToggle />
         <a href="/workspace/" className="nav-cta">
           Open workspace <span>↗</span>
-        </a>
+        </a></div>
       </nav>
 
       <section className="hero" id="analyze">
@@ -399,10 +398,7 @@ export default function Home() {
 
       <footer className="footer">
         <a href="#" className="brand">
-          <img src="/reposage-mark.svg" alt="" className="brand-mark-image" />
-          <span className="brand-name">
-            repo<span>sage</span>
-          </span>
+          <span className="brand-name">RepoSage<span className="brand-period">.</span></span>
         </a>
         <span className="footer-motto">Code deserves to be understood.</span>
         <span className="footer-copy">© 2026 RepoSage</span>
