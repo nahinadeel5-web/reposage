@@ -447,14 +447,8 @@ export default function WorkspacePage() {
         const firstFile = filesData.files[0]?.path ?? "";
         setSelectedFile(firstFile);
 
-        setMessages([
-          {
-            id: Date.now(),
-            role: "assistant",
-            content:
-              `Repository loaded: ${repositoryData.owner}/${repositoryData.repository}. I can answer questions using the indexed code and show supporting file references. Ask me about this codebase.`,
-          },
-        ]);
+        // Start with a clean assistant canvas; repository context is shown in the header.
+        setMessages([]);
       } catch (error) {
         if (!cancelled) {
           setLoadError(getErrorMessage(error));
@@ -1344,33 +1338,37 @@ export default function WorkspacePage() {
           <div className="assistant-header">
             <div className="assistant-heading">
               <span className="assistant-logo-wordmark">RS</span>
-
               <div>
-                <strong>RepoSage AI</strong>
-                <span className="assistant-subtitle">Your codebase, explained</span>
-                <span className="assistant-connection"><span className="status-dot" /> Connected · Repository context active</span>
+                <strong>RepoSage</strong>
+                <span className="assistant-subtitle">AI codebase assistant</span>
               </div>
             </div>
 
             <div className="assistant-heading-actions">
+              <span className="assistant-repository-pill" title="Active repository">
+                <span className="status-dot" />
+                {repository.owner}/{repository.repository}
+              </span>
               <button
                 type="button"
                 className="clear-chat-button"
                 onClick={clearChat}
-                title="Clear conversation"
+                title="Start a new conversation"
+                disabled={messages.length === 0 || isThinking}
               >
-                Clear
+                New chat
               </button>
             </div>
           </div>
 
-          <div className="assistant-context">
-            <span className="context-icon">⌘</span>
-            <span>ASK YOUR CODEBASE</span>
-            <strong>{repository.owner}/{repository.repository}</strong>
-          </div>
-
           <div className="chat-messages">
+            {messages.length === 0 && !isThinking && (
+              <div className="assistant-empty-state">
+                <span className="assistant-empty-mark">RS</span>
+                <h2>What would you like to understand?</h2>
+                <p>Ask anything about the code, architecture, or how this repository works.</p>
+              </div>
+            )}
             {messages.map((message) => (
               <div
                 key={message.id}
@@ -1452,7 +1450,7 @@ export default function WorkspacePage() {
           </div>
 
           <div className="assistant-bottom">
-            {messages.length <= 1 && (
+            {messages.length === 0 && (
               <div className="suggested-questions">
                 <span className="suggestions-label">
                   TRY ASKING
@@ -1510,11 +1508,7 @@ export default function WorkspacePage() {
               </div>
             </form>
 
-            <p className="assistant-disclaimer">
-              Answers are generated from retrieved repository
-              evidence. Check the cited source files when reviewing
-              important details.
-            </p>
+
           </div>
         </aside>
       </div>
