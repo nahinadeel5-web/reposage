@@ -656,14 +656,7 @@ export default function WorkspacePage() {
 
   function clearChat() {
     setChatInput("");
-    setMessages([
-      {
-        id: Date.now(),
-        role: "assistant",
-        content:
-          "Conversation cleared. Ask me another question about this repository.",
-      },
-    ]);
+    setMessages([]);
   }
 
   const heading =
